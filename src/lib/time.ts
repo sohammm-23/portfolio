@@ -1,0 +1,95 @@
+export const CHENNAI = {
+  lat: 13.0827,
+  lng: 80.2707,
+  tz: "Asia/Kolkata",
+  label: "chennai, india",
+} as const;
+
+export type Pin = { lat: number; lng: number; tz: string };
+
+export type PlaceReadout = {
+  main: string;
+  sub: string;
+  coords: string;
+  ocean: boolean;
+};
+
+/** "7:42 pm" in the given IANA time zone. */
+export function formatZoneTime(date: Date, tz: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  })
+    .format(date)
+    .replace(/[\s\u00a0\u202f]+/g, " ")
+    .toLowerCase();
+}
+
+/** Minutes east of UTC for an IANA zone at a given instant. */
+export function zoneOffsetMinutes(date: Date, tz: string): number {
+  // Etc/GMT±N uses inverted POSIX signs, and not every runtime accepts it.
+  const etc = /^Etc\/GMT([+-])(\d{1,2})$/.exec(tz);
+  if (etc) {
+    return (etc[1] === "-" ? 1 : -1) * Number(etc[2]) * 60;
+  }
+  const name =
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" })
+      .formatToParts(date)
+      .find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  const m = /GMT([+-])(\d{1,2})(?::(\d{2}))?/.exec(name);
+  if (!m) return 0;
+  return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0));
+}
+
+/** "+05:30" style offset → "UTC+5:30". */
+export function formatOffset(minutes: number): string {
+  const sign = minutes < 0 ? "-" : "+";
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `UTC${sign}${h}${m ? `:${String(m).padStart(2, "0")}` : ""}`;
+}
+
+/** "5h 30m behind chennai" / "same time as chennai". */
+export function formatDiff(tz: string, date: Date, baseTz: string = CHENNAI.tz): string {
+  const diff = zoneOffsetMinutes(date, tz) - zoneOffsetMinutes(date, baseTz);
+  if (diff === 0) return "same time as chennai";
+  const abs = Math.abs(diff);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  const dur = h && m ? `${h}h ${m}m` : h ? `${h}h` : `${m}m`;
+  return `${dur} ${diff > 0 ? "ahead of" : "behind"} chennai`;
+}
+
+/** "13.1° n, 80.3° e" */
+export function formatCoords(lat: number, lng: number): string {
+  const ns = lat >= 0 ? "n" : "s";
+  const ew = lng >= 0 ? "e" : "w";
+  return `${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lng).toFixed(1)}° ${ew}`;
+}
+
+/** Everything the globe readout needs for the current pin (null = Chennai). */
+export function describePin(pin: Pin | null, date: Date): PlaceReadout {
+  const place = pin ?? { lat: CHENNAI.lat, lng: CHENNAI.lng, tz: CHENNAI.tz };
+  const ocean = /^Etc\//.test(place.tz);
+  const time = formatZoneTime(date, place.tz);
+  const offset = formatOffset(zoneOffsetMinutes(date, place.tz));
+  const coords = formatCoords(place.lat, place.lng);
+
+  if (!pin) {
+    return {
+      main: `${CHENNAI.tz} · ${time}`,
+      sub: `${CHENNAI.label} · home base`,
+      coords,
+      ocean: false,
+    };
+  }
+
+  const diff = formatDiff(place.tz, date);
+  if (ocean) {
+    return { main: `open ocean · ${offset} · ${time}`, sub: diff, coords, ocean: true };
+  }
+  return { main: `${place.tz} · ${time}`, sub: diff, coords, ocean: false };
+}
