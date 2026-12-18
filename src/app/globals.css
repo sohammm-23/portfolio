@@ -68,51 +68,47 @@
 }
 
 /*
-  Light: warm stone daylight. A greige gradient instead of flat off-white.
-  Dark: the asrvd.dev mood — a diagonal gradient of zinc-950, stone-900 and
-  neutral-950 with zinc-100 text and muted stone greys.
+  Light: warm stone daylight — a diagonal greige gradient with a soft cream
+  glow near the top, fixed to the viewport (see body::before).
 */
 :root {
   color-scheme: light;
-  --bg: #e1ddd6;
-  --bg-from: #e9e6e0;
-  --bg-via: #d5d0c7;
-  --bg-to: #e5e1db;
+  --bg: #d9d2c8;
   --ink: #1c1917;
-  --ink-soft: #44403c;
-  --faint: #57534d;
-  --rule: rgba(28, 25, 23, 0.16);
-  --rule-strong: rgba(28, 25, 23, 0.34);
+  --ink-soft: #3f3a35;
+  --faint: #5a534b;
+  --rule: rgba(28, 25, 23, 0.15);
+  --rule-strong: rgba(28, 25, 23, 0.3);
   --brand: #c2410c;
-  --brand-ink: #9a3412;
-  --surface: rgba(250, 248, 244, 0.58);
-  --surface-border: rgba(28, 25, 23, 0.13);
-  --pill-bg: rgba(47, 158, 95, 0.1);
-  --pill-border: rgba(47, 158, 95, 0.3);
-  --pill-text: #1f4a2e;
+  --brand-ink: #8f2f0c;
+  --surface: rgba(252, 248, 242, 0.62);
+  --surface-border: rgba(28, 25, 23, 0.12);
+  --pill-bg: rgba(47, 158, 95, 0.12);
+  --pill-border: rgba(47, 158, 95, 0.32);
+  --pill-text: #1c4a2c;
   --pill-dot: #2f9e5f;
   --selection-bg: #c2410c;
   --selection-ink: #fbf9f6;
-  --topbar-bg: rgba(225, 221, 214, 0.82);
+  --topbar-bg: rgba(226, 220, 212, 0.78);
 
   --pin-ring: #fbfaf8;
   --pin-halo: rgba(194, 65, 12, 0.22);
-  --pin-label-bg: rgba(250, 248, 245, 0.94);
+  --pin-label-bg: rgba(252, 249, 244, 0.95);
   --pin-label-ink: #1c1917;
   --pin-label-border: rgba(28, 25, 23, 0.16);
 
-  --background: #e1ddd6;
+  --background: #d9d2c8;
   --foreground: #1c1917;
-  --card: #f2efea;
+  --card: #f2ede6;
   --card-foreground: #1c1917;
-  --popover: #f4f1ec;
+  --popover: #f6f2ec;
   --popover-foreground: #1c1917;
   --primary: #1c1917;
-  --primary-foreground: #f4f1ec;
+  --primary-foreground: #f6f2ec;
   --secondary: rgba(28, 25, 23, 0.08);
   --secondary-foreground: #1c1917;
   --muted: rgba(28, 25, 23, 0.07);
-  --muted-foreground: #57534d;
+  --muted-foreground: #5a534b;
   --accent: rgba(28, 25, 23, 0.08);
   --accent-foreground: #1c1917;
   --destructive: #b91c1c;
@@ -120,80 +116,83 @@
   --input: rgba(28, 25, 23, 0.2);
   --ring: #c2410c;
   --chart-1: #c2410c;
-  --chart-2: #57534d;
-  --chart-3: #44403c;
+  --chart-2: #5a534b;
+  --chart-3: #3f3a35;
   --chart-4: #78716c;
   --chart-5: #1c1917;
   --radius: 0.625rem;
-  --sidebar: #f2efea;
+  --sidebar: #f2ede6;
   --sidebar-foreground: #1c1917;
   --sidebar-primary: #1c1917;
-  --sidebar-primary-foreground: #f4f1ec;
+  --sidebar-primary-foreground: #f6f2ec;
   --sidebar-accent: rgba(28, 25, 23, 0.08);
   --sidebar-accent-foreground: #1c1917;
   --sidebar-border: rgba(28, 25, 23, 0.15);
   --sidebar-ring: #c2410c;
 }
 
+/*
+  Dark: espresso-to-near-black diagonal gradient (zinc-950 → warm stone/brown
+  midtone → near-black) with a soft amber-brown glow near the top. The glow and
+  gradient are painted on a fixed layer so long pages don't band or repeat.
+  Inspired by the colour mood of asrvd.dev.
+*/
 .dark {
   color-scheme: dark;
-  --bg: #111010;
-  --bg-from: #09090b;
-  --bg-via: #1c1917;
-  --bg-to: #0a0a0a;
-  --ink: #f4f4f5;
-  --ink-soft: #d6d3d1;
-  --faint: #a8a29e;
-  --rule: rgba(214, 211, 209, 0.15);
-  --rule-strong: rgba(214, 211, 209, 0.32);
+  --bg: #100d0b;
+  --ink: #f6f3ef;
+  --ink-soft: #d9d2c9;
+  --faint: #aaa096;
+  --rule: rgba(240, 230, 218, 0.14);
+  --rule-strong: rgba(240, 230, 218, 0.3);
   --brand: #fb923c;
   --brand-ink: #fdba74;
-  --surface: rgba(41, 37, 36, 0.55);
-  --surface-border: rgba(214, 211, 209, 0.13);
-  --pill-bg: rgba(52, 211, 153, 0.08);
-  --pill-border: rgba(52, 211, 153, 0.26);
+  --surface: rgba(46, 36, 29, 0.55);
+  --surface-border: rgba(240, 230, 218, 0.13);
+  --pill-bg: rgba(52, 211, 153, 0.09);
+  --pill-border: rgba(52, 211, 153, 0.28);
   --pill-text: #a7f3d0;
   --pill-dot: #34d399;
   --selection-bg: #fb923c;
   --selection-ink: #1c1917;
-  --topbar-bg: rgba(17, 16, 16, 0.8);
+  --topbar-bg: rgba(14, 11, 9, 0.72);
 
-  --pin-ring: #141312;
+  --pin-ring: #17120f;
   --pin-halo: rgba(251, 146, 60, 0.26);
-  --pin-label-bg: rgba(28, 25, 23, 0.92);
-  --pin-label-ink: #f4f4f5;
-  --pin-label-border: rgba(244, 244, 245, 0.18);
+  --pin-label-bg: rgba(26, 20, 16, 0.94);
+  --pin-label-ink: #f6f3ef;
+  --pin-label-border: rgba(246, 236, 224, 0.2);
 
-  --background: #121110;
-  --foreground: #f4f4f5;
-  --card: #1c1917;
-  --card-foreground: #f4f4f5;
-  --popover: #201d1b;
-  --popover-foreground: #f4f4f5;
-  --primary: #f4f4f5;
-  --primary-foreground: #1c1917;
+  --background: #100d0b;
+  --foreground: #f6f3ef;
+  --card: #1b1512;
+  --card-foreground: #f6f3ef;
+  --popover: #1f1815;
+  --popover-foreground: #f6f3ef;
+  --primary: #f6f3ef;
+  --primary-foreground: #1b1512;
   --secondary: rgba(255, 255, 255, 0.08);
-  --secondary-foreground: #f4f4f5;
+  --secondary-foreground: #f6f3ef;
   --muted: rgba(255, 255, 255, 0.08);
-  --muted-foreground: #a8a29e;
+  --muted-foreground: #b5aba1;
   --accent: rgba(255, 255, 255, 0.09);
-  --accent-foreground: #f4f4f5;
+  --accent-foreground: #f6f3ef;
   --destructive: #f87171;
-  --border: rgba(255, 255, 255, 0.12);
-  --input: rgba(255, 255, 255, 0.16);
+  --border: rgba(240, 230, 218, 0.14);
+  --input: rgba(240, 230, 218, 0.18);
   --ring: #fb923c;
   --chart-1: #fb923c;
-  --chart-2: #a8a29e;
-  --chart-3: #d6d3d1;
-  --chart-4: #78716c;
-  --chart-5: #f4f4f5;
-  --sidebar: #1c1917;
-  --sidebar-foreground: #f4f4f5;
-  --sidebar-primary: #f4f4f5;
-  --sidebar-primary-foreground: #1c1917;
+  --chart-2: #aaa096;
+  --chart-3: #d9d2c9;
+  --chart-4: #786b60;
+  --chart-5: #f6f3ef;
+  --sidebar: #1b1512;
+  --sidebar-foreground: #f6f3ef;
+  --sidebar-primary: #f6f3ef;
+  --sidebar-primary-foreground: #1b1512;
   --sidebar-accent: rgba(255, 255, 255, 0.09);
-  --sidebar-accent-foreground: #f4f4f5;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-accent-foreground: #f6f3ef;
+  --sidebar-border: rgba(240, 230, 218, 0.14);
   --sidebar-ring: #fb923c;
 }
 
@@ -223,19 +222,34 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* viewport-fixed diagonal gradient behind everything */
+  /*
+    Viewport-fixed background: a soft glow near the top over a diagonal
+    grey/stone → near-black gradient (dark) or a warm stone gradient (light).
+  */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: linear-gradient(
-      to top right,
-      var(--bg-from) 0%,
-      var(--bg-via) 52%,
-      var(--bg-to) 100%
-    );
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(
+        1100px 560px at 50% -10%,
+        rgba(255, 247, 235, 0.8) 0%,
+        rgba(255, 247, 235, 0) 68%
+      ),
+      linear-gradient(to top right, #e8e2da 0%, #cfc7bc 48%, #ddd6cc 100%);
+  }
+
+  .dark body::before {
+    background-image:
+      radial-gradient(
+        1200px 640px at 50% -14%,
+        rgba(196, 112, 58, 0.22) 0%,
+        rgba(196, 112, 58, 0) 68%
+      ),
+      linear-gradient(to top right, #080706 0%, #241912 46%, #0c0a09 100%);
   }
 
   ::selection {
@@ -247,10 +261,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   @media (min-width: 600px) {
@@ -259,7 +274,7 @@
     #projects,
     #globe,
     #elsewhere {
-      scroll-margin-top: 72px;
+      scroll-margin-top: 80px;
     }
   }
 }
@@ -267,23 +282,6 @@
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
-  }
-
-  .eyebrow {
-    font-family: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11.5px;
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-
-  .mono-meta {
-    font-family: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11.5px;
-    line-height: 1.45;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
   }
 }
 
@@ -304,10 +302,10 @@
 
 .globe-pin__dot {
   position: absolute;
-  left: -4px;
-  top: -4px;
-  width: 8px;
-  height: 8px;
+  left: -4.5px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--brand);
   box-shadow:
@@ -317,10 +315,10 @@
 
 .globe-pin__ring {
   position: absolute;
-  left: -10px;
-  top: -10px;
-  width: 20px;
-  height: 20px;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 1.5px solid var(--brand);
   opacity: 0;
@@ -335,20 +333,21 @@
 .globe-pin__label {
   position: absolute;
   left: 0;
-  bottom: 13px;
+  bottom: 14px;
   transform: translateX(-50%);
-  padding: 2.5px 7px 3px;
+  padding: 3px 8px 3.5px;
   border-radius: 999px;
   border: 1px solid var(--pin-label-border);
   background: var(--pin-label-bg);
   color: var(--pin-label-ink);
-  font-family: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 9.5px;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 @keyframes pin-pulse {

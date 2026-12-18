@@ -27,20 +27,22 @@ type Palette = {
 const PALETTES: Record<ThemeName, Palette> = {
   light: {
     // Warm "paper map": deeper stone ocean, pale cream land on top.
-    ocean: "#a79e91",
-    land: "#efeae1",
+    ocean: "#a39a8c",
+    land: "#f0ebe2",
     landBorder: "rgba(28,25,23,0.2)",
     atmosphere: "#c2410c",
     atmosphereAltitude: 0.09,
-    specular: "#cfc8bc",
+    specular: "#d3ccc0",
   },
   dark: {
-    ocean: "#1c1a18",
-    land: "#5b554e",
-    landBorder: "rgba(244,244,245,0.2)",
+    // Espresso ocean with warm taupe land, so the globe sits in the new
+    // brown/black background.
+    ocean: "#201814",
+    land: "#6a5c50",
+    landBorder: "rgba(246,236,224,0.22)",
     atmosphere: "#fb923c",
-    atmosphereAltitude: 0.11,
-    specular: "#3a332d",
+    atmosphereAltitude: 0.12,
+    specular: "#3d2f25",
   },
 };
 

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -105,20 +106,20 @@ export function SiteHeader() {
       id="home"
       className="z-30 border-b border-rule bg-[var(--topbar-bg)] backdrop-blur-md min-[600px]:sticky min-[600px]:top-0"
     >
-      <div className="mx-auto flex max-w-[688px] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-[22px] py-3 min-[600px]:px-6 min-[600px]:py-[15px]">
+      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-[22px] py-3.5 md:px-8 md:py-[15px]">
         <div className="flex w-full items-center justify-between gap-3 min-[600px]:w-auto">
           <a
             href={onHome ? "#home" : "/"}
             aria-label="Soham Rawat, home"
-            className="inline-flex flex-none items-center gap-[9px]"
+            className="inline-flex flex-none items-center gap-2.5"
           >
             <span
               aria-hidden="true"
-              className="grid size-[26px] place-items-center rounded-[4px] bg-ink font-mono text-[10.5px] font-bold leading-none tracking-[0.02em] text-[var(--bg-from)]"
+              className="grid size-[28px] place-items-center rounded-[6px] bg-ink font-mono text-[11px] font-bold leading-none tracking-[0.02em] text-[var(--bg)]"
             >
               SR
             </span>
-            <span className="text-[14.5px] font-semibold leading-none tracking-[-0.012em] text-ink">
+            <span className="text-[14.5px] font-medium leading-none tracking-[-0.012em] text-ink">
               Soham Rawat
             </span>
           </a>
@@ -127,11 +128,14 @@ export function SiteHeader() {
 
         <div className="flex w-full items-center justify-between gap-3 min-[600px]:w-auto min-[600px]:justify-end">
           <nav
-            aria-label="Pages"
-            className="flex flex-wrap items-center gap-x-[17px] gap-y-1 font-mono leading-none text-ink-soft max-[599px]:w-full max-[599px]:justify-between max-[599px]:gap-x-2 max-[599px]:gap-y-0.5 max-[359px]:justify-start max-[359px]:gap-x-[13px]"
+            aria-label="Main"
+            className="flex flex-wrap items-center gap-x-1 gap-y-1 max-[599px]:w-full max-[599px]:justify-between max-[599px]:gap-x-2 max-[359px]:justify-start max-[359px]:gap-x-3.5"
           >
             {NAV.map((item) => {
-              const active = item.route === "/writing/" ? onWriting : Boolean(item.section) && onHome && item.key === "h";
+              const active =
+                item.route === "/writing/"
+                  ? onWriting
+                  : Boolean(item.section) && onHome && item.key === "h";
               const href = item.section
                 ? onHome
                   ? `#${item.section}`
@@ -139,20 +143,20 @@ export function SiteHeader() {
                 : (item.route ?? "#");
 
               const className = cn(
-                "group inline-flex items-baseline gap-1 whitespace-nowrap rounded-sm py-[3px] text-[11.5px] leading-none tracking-[0.005em] text-ink-soft underline decoration-transparent underline-offset-[5px] transition-colors hover:text-ink hover:decoration-rule-strong max-[599px]:py-[7px] max-[599px]:text-[11px] max-[599px]:tracking-[-0.01em]",
-                active &&
-                  "font-semibold text-ink decoration-brand underline-offset-[5px] hover:decoration-brand",
-              );
-              const bracket = cn(
-                "font-medium text-faint transition-colors group-hover:text-ink-soft",
-                active && "text-brand group-hover:text-brand",
+                "group inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[14px] leading-none tracking-[-0.004em] transition-colors max-[599px]:px-0 max-[599px]:py-1.5 max-[599px]:text-[13.5px]",
+                active
+                  ? "font-medium text-ink underline decoration-brand decoration-[1.5px] underline-offset-[6px]"
+                  : "font-normal text-faint hover:text-ink",
               );
               const content = (
                 <>
-                  <span className={bracket} aria-hidden="true">
-                    [{item.key}]
-                  </span>{" "}
                   {item.label}
+                  <Kbd
+                    aria-hidden="true"
+                    className="hidden opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 min-[600px]:inline-flex"
+                  >
+                    {item.key}
+                  </Kbd>
                 </>
               );
 

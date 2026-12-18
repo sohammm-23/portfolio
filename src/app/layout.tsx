@@ -61,8 +61,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e1ddd6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0e0e" },
+    { media: "(prefers-color-scheme: light)", color: "#d9d2c8" },
+    { media: "(prefers-color-scheme: dark)", color: "#100d0b" },
   ],
 };
 
@@ -82,14 +82,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2.5 focus:left-2.5 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--bg-from)]"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2.5 focus:left-2.5 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--bg)]"
           >
             Skip to content
           </a>
           <SiteHeader />
           <main
             id="main"
-            className="mx-auto w-full max-w-[688px] flex-1 px-[22px] min-[600px]:px-6"
+            className="mx-auto w-full max-w-[960px] flex-1 px-[22px] md:px-8"
           >
             {children}
           </main>

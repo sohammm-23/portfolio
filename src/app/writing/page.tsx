@@ -37,14 +37,14 @@ function PostRow({ post }: { post: Post }) {
   const draft = Boolean(post.draft);
 
   return (
-    <article className="py-[19px] max-[599px]:py-[15px] [&+&]:border-t [&+&]:border-dashed [&+&]:border-rule last:pb-0">
-      <div className="flex items-baseline justify-between gap-x-[18px] gap-y-1 max-[599px]:gap-x-3">
-        <h3 className="min-w-0 text-[18.5px] leading-[1.35] font-semibold tracking-[-0.018em] text-pretty max-[599px]:text-[16.5px] max-[599px]:leading-[1.38] max-[599px]:tracking-[-0.015em]">
+    <article className="py-5 max-[599px]:py-4 [&+&]:border-t [&+&]:border-dashed [&+&]:border-rule last:pb-0">
+      <div className="flex items-baseline justify-between gap-x-5 gap-y-1 max-[599px]:gap-x-3">
+        <h3 className="min-w-0 text-[17px] leading-[1.4] font-medium tracking-[-0.015em] text-pretty max-[599px]:text-[16px] max-[599px]:tracking-[-0.012em]">
           {draft ? (
             <span className="text-ink-soft">
               <Badge
                 variant="outline"
-                className="mr-[9px] h-auto translate-y-[-1.5px] rounded-[3px] border border-dashed border-rule-strong bg-transparent px-[6px] py-[3px] font-mono text-[9.5px] leading-none font-semibold tracking-[0.1em] text-faint uppercase max-[599px]:mr-[7px] max-[599px]:px-[5px] max-[599px]:py-[2px] max-[599px]:text-[9px] max-[599px]:tracking-[0.09em]"
+                className="mr-2.5 h-auto translate-y-[-2px] rounded-[5px] border border-dashed border-rule-strong bg-transparent px-[7px] py-[4px] font-mono text-[9.5px] leading-none font-medium tracking-[0.09em] text-faint uppercase max-[599px]:mr-2 max-[599px]:px-[6px] max-[599px]:py-[3px] max-[599px]:text-[9px]"
               >
                 draft
               </Badge>
@@ -53,7 +53,7 @@ function PostRow({ post }: { post: Post }) {
           ) : post.href ? (
             <a
               href={post.href}
-              className="text-ink underline decoration-transparent underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+              className="text-ink underline decoration-transparent underline-offset-[5px] transition-colors hover:text-brand hover:decoration-brand"
             >
               {post.title}
             </a>
@@ -63,13 +63,13 @@ function PostRow({ post }: { post: Post }) {
         </h3>
 
         {draft ? (
-          <span className="flex-none font-mono text-[10.5px] leading-[1.4] font-medium tracking-[0.09em] whitespace-nowrap text-faint uppercase max-[599px]:text-[9.5px] max-[599px]:tracking-[0.075em]">
+          <span className="flex-none font-mono text-[11px] leading-[1.4] font-normal tracking-[0.06em] whitespace-nowrap text-faint uppercase max-[599px]:text-[10px] max-[599px]:tracking-[0.04em]">
             coming soon
           </span>
         ) : post.date ? (
           <time
             dateTime={post.dateTime}
-            className="tabular flex-none font-mono text-[10.5px] leading-[1.4] font-medium tracking-[0.09em] whitespace-nowrap text-faint uppercase max-[599px]:text-[9.5px] max-[599px]:tracking-[0.075em]"
+            className="tabular flex-none font-mono text-[11px] leading-[1.4] font-normal tracking-[0.06em] whitespace-nowrap text-faint uppercase max-[599px]:text-[10px] max-[599px]:tracking-[0.04em]"
           >
             {post.date}
           </time>
@@ -77,7 +77,7 @@ function PostRow({ post }: { post: Post }) {
       </div>
 
       {post.summary && (
-        <p className="mt-[7px] max-w-[60ch] text-[15.5px] leading-[1.58] text-pretty text-ink-soft max-[599px]:mt-1.5 max-[599px]:text-[15px] max-[599px]:leading-[1.56]">
+        <p className="mt-1.5 max-w-[64ch] text-[14.5px] leading-[1.62] font-normal text-pretty text-ink-soft max-[599px]:mt-1.5 max-[599px]:text-[14px]">
           {post.summary}
         </p>
       )}
@@ -92,14 +92,11 @@ export default function WritingPage() {
       : `${publishedPosts.length} published · ${draftPosts.length} drafts`;
 
   return (
-    <>
-      <section
-        aria-labelledby="page-title"
-        className="pt-7 pb-11 max-[599px]:pt-4 max-[599px]:pb-[30px]"
-      >
+    <div className="grid gap-y-10 pt-8 pb-16 md:pt-11 md:pb-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] lg:gap-x-16 lg:pt-14 lg:pb-24">
+      <section aria-labelledby="page-title" className="max-w-[430px]">
         <Link
           href="/"
-          className="group inline-flex items-center gap-1.5 rounded-sm py-[3px] font-mono text-[11.5px] leading-none font-medium tracking-[0.01em] text-faint transition-colors hover:text-ink max-[599px]:py-1.5 max-[599px]:text-[11px]"
+          className="group inline-flex items-center gap-1.5 rounded-md text-[13px] leading-none font-normal tracking-[-0.003em] text-faint transition-colors hover:text-ink max-[599px]:py-1"
         >
           <span
             aria-hidden="true"
@@ -107,38 +104,41 @@ export default function WritingPage() {
           >
             ←
           </span>{" "}
-          back home
+          Back home
         </Link>
         <h1
           id="page-title"
-          className="mt-9 text-[clamp(2.6rem,7.5vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-ink max-[599px]:mt-[26px] max-[599px]:text-[clamp(2.5rem,12.5vw,3.1rem)] max-[599px]:tracking-[-0.042em]"
+          className="mt-6 text-[clamp(2.6rem,4.4vw,3.3rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-ink max-[599px]:mt-5 max-[599px]:text-[clamp(2.5rem,12vw,3.1rem)] max-[599px]:tracking-[-0.038em]"
         >
           Writing
         </h1>
-        <p className="mt-[17px] max-w-[48ch] text-[18px] leading-[1.6] tracking-[-0.005em] text-pretty text-ink-soft max-[599px]:mt-3.5 max-[599px]:text-[16.5px] max-[599px]:leading-[1.58]">
+        <p className="mt-4 max-w-[36ch] text-[16px] leading-[1.62] font-normal tracking-[-0.004em] text-pretty text-ink-soft max-[599px]:mt-3.5 max-[599px]:text-[15px]">
           Notes on things I build and what I learn along the way.
         </p>
       </section>
 
-      <section aria-labelledby="posts-title" className="pb-16 max-[599px]:pb-[46px]">
-        <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-[11px] max-[599px]:pb-2.5">
-          <h2 id="posts-title" className="eyebrow text-ink max-[599px]:text-[11px]">
-            posts
+      <section aria-labelledby="posts-title" className="min-w-0 max-w-[720px]">
+        <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-3 max-[599px]:pb-2.5">
+          <h2
+            id="posts-title"
+            className="text-[13.5px] leading-none font-medium tracking-[-0.005em] text-ink"
+          >
+            Posts
           </h2>
-          <span className="font-mono text-[10.5px] leading-none font-normal tracking-[0.09em] whitespace-nowrap text-faint uppercase">
+          <span className="text-[12px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-faint">
             {count}
           </span>
         </div>
 
         {publishedPosts.length === 0 && (
           <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5 max-[599px]:py-4">
-            <span className="font-mono text-[17.5px] leading-[1.3] font-semibold tracking-[-0.025em] text-ink max-[599px]:text-[16.5px]">
+            <span className="font-mono text-[16px] leading-[1.3] font-medium tracking-[-0.02em] text-ink max-[599px]:text-[15px]">
               first post soon
               <span aria-hidden="true" className="ml-px font-normal text-faint">
                 _
               </span>
             </span>
-            <span className="font-mono text-[11.5px] leading-[1.4] tracking-[0.01em] text-faint max-[599px]:text-[10.8px]">
+            <span className="text-[12.5px] leading-[1.4] font-normal tracking-[-0.003em] text-faint">
               no posts yet
             </span>
           </p>
@@ -152,6 +152,6 @@ export default function WritingPage() {
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }

@@ -18,7 +18,7 @@ import type { GlobeApi } from "@/components/globe-canvas";
 import { useMinuteClock } from "@/hooks/use-minute-clock";
 import { describePin, type Pin } from "@/lib/time";
 
-const MAX_SIZE = 480;
+const MAX_SIZE = 460;
 
 const GlobeCanvas = dynamic(() => import("@/components/globe-canvas"), {
   ssr: false,
@@ -30,9 +30,9 @@ function GlobeSkeleton() {
     <div
       aria-hidden="true"
       data-globe-loading
-      className="grid h-[280px] w-[280px] place-items-center rounded-full border border-dashed border-rule-strong font-mono text-[10.5px] uppercase tracking-[0.09em] text-faint min-[600px]:h-[420px] min-[600px]:w-[420px]"
+      className="grid h-[290px] w-[290px] place-items-center rounded-full border border-dashed border-rule-strong text-[12.5px] text-faint min-[600px]:h-[420px] min-[600px]:w-[420px]"
     >
-      loading globe…
+      Loading globe…
     </div>
   );
 }
@@ -41,12 +41,12 @@ function GlobeFallback() {
   return (
     <div
       data-globe-fallback
-      className="w-full max-w-[420px] rounded-xl border border-dashed border-rule-strong px-5 py-8 text-center font-mono text-[11.5px] leading-relaxed text-faint"
+      className="w-full rounded-2xl border border-dashed border-rule-strong px-6 py-10 text-center text-[13px] leading-relaxed text-faint"
     >
-      <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-soft">
-        3d globe needs webgl
+      <p className="text-[14px] font-medium tracking-[-0.005em] text-ink-soft">
+        3D globe needs WebGL
       </p>
-      <p className="mt-1.5">no problem — chennai&apos;s time is in the card below.</p>
+      <p className="mt-1.5">No problem — Chennai&apos;s time is in the card below.</p>
     </div>
   );
 }
@@ -90,7 +90,11 @@ function getServerSupport(): "checking" {
   return "checking";
 }
 
-export function GlobeSection() {
+/**
+ * The interactive globe panel that sits in the right-hand column of the hero:
+ * caption row, globe canvas, and the live time readout card.
+ */
+export function GlobePanel() {
   const now = useMinuteClock();
   const [pin, setPin] = useState<Pin | null>(null);
   const [size, setSize] = useState(0);
@@ -118,20 +122,23 @@ export function GlobeSection() {
   const readout = useMemo(() => describePin(pin, now), [pin, now]);
 
   return (
-    <section id="globe" aria-labelledby="globe-title" className="pb-14 max-[599px]:pb-11">
-      <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-[11px]">
-        <h2 id="globe-title" className="eyebrow text-ink">
-          where are you?
+    <div id="globe" aria-labelledby="globe-title" className="mx-auto w-full max-w-[460px]">
+      <div className="flex items-baseline justify-between gap-4 pb-3">
+        <h2
+          id="globe-title"
+          className="text-[13.5px] leading-none font-medium tracking-[-0.005em] text-ink"
+        >
+          Where are you?
         </h2>
-        <span className="font-mono text-[10.5px] leading-none font-normal tracking-[0.09em] whitespace-nowrap text-faint uppercase">
-          <span className="hidden min-[360px]:inline">tap a spot · drag to spin</span>
-          <span className="min-[360px]:hidden">tap the globe</span>
+        <span className="text-[12px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-faint">
+          <span className="hidden min-[360px]:inline">Tap a spot · drag to spin</span>
+          <span className="min-[360px]:hidden">Tap the globe</span>
         </span>
       </div>
 
       <div
         ref={wrapRef}
-        className="mx-auto mt-5 flex w-full min-h-[280px] items-center justify-center max-[599px]:mt-4"
+        className="flex min-h-[290px] w-full items-center justify-center min-[600px]:min-h-[420px]"
       >
         {support === "webgl" ? (
           <GlobeBoundary fallback={<GlobeFallback />}>
@@ -146,11 +153,11 @@ export function GlobeSection() {
 
       <div
         aria-live="polite"
-        className="mt-4 rounded-xl border border-surface-border bg-surface px-4 py-3 backdrop-blur-sm max-[599px]:px-3.5"
+        className="mt-4 w-full rounded-2xl border border-surface-border bg-surface px-4 py-3.5 shadow-[0_12px_32px_-24px_rgba(0,0,0,0.55)] backdrop-blur-sm md:px-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-          <p className="flex min-w-0 items-center gap-2 font-mono text-[12.5px] font-medium leading-snug text-ink">
-            <span aria-hidden="true" className="size-1.5 flex-none rounded-full bg-brand" />
+          <p className="flex min-w-0 items-center gap-2 font-mono text-[12.5px] leading-snug font-medium tracking-[-0.01em] text-ink">
+            <span aria-hidden="true" className="size-[7px] flex-none rounded-full bg-brand" />
             <span className="tabular" suppressHydrationWarning>
               {readout.main}
             </span>
@@ -158,23 +165,25 @@ export function GlobeSection() {
           {pin && (
             <Button
               variant="ghost"
-              size="xs"
+              size="sm"
               onClick={goHome}
-              className="-mr-1 h-6 gap-1 rounded-md px-1.5 font-mono text-[10px] font-medium tracking-[0.09em] text-faint uppercase hover:bg-rule hover:text-ink"
+              className="-mr-1.5 h-6 gap-1.5 rounded-lg px-2 text-[12px] font-normal text-faint hover:bg-rule hover:text-ink"
             >
               <RotateCcw className="size-3" aria-hidden="true" />
-              back to chennai
+              Back to Chennai
             </Button>
           )}
         </div>
         <div
           suppressHydrationWarning
-          className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 font-mono text-[10.5px] leading-relaxed tracking-[0.03em] text-faint"
+          className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[12.5px] leading-relaxed font-normal tracking-[-0.003em] text-faint max-[599px]:text-[12px]"
         >
           <span>{readout.sub}</span>
-          <span className="tabular whitespace-nowrap">{readout.coords}</span>
+          <span className="tabular font-mono text-[11px] tracking-[0.01em] whitespace-nowrap">
+            {readout.coords}
+          </span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

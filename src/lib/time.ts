@@ -52,15 +52,15 @@ export function formatOffset(minutes: number): string {
   return `UTC${sign}${h}${m ? `:${String(m).padStart(2, "0")}` : ""}`;
 }
 
-/** "5h 30m behind chennai" / "same time as chennai". */
+/** "5h 30m behind Chennai" / "Same time as Chennai". */
 export function formatDiff(tz: string, date: Date, baseTz: string = CHENNAI.tz): string {
   const diff = zoneOffsetMinutes(date, tz) - zoneOffsetMinutes(date, baseTz);
-  if (diff === 0) return "same time as chennai";
+  if (diff === 0) return "Same time as Chennai";
   const abs = Math.abs(diff);
   const h = Math.floor(abs / 60);
   const m = abs % 60;
   const dur = h && m ? `${h}h ${m}m` : h ? `${h}h` : `${m}m`;
-  return `${dur} ${diff > 0 ? "ahead of" : "behind"} chennai`;
+  return `${dur} ${diff > 0 ? "ahead of" : "behind"} Chennai`;
 }
 
 /** "13.1° n, 80.3° e" */
@@ -92,7 +92,7 @@ export function describePin(pin: Pin | null, date: Date): PlaceReadout {
   if (!pin) {
     return {
       main: `${CHENNAI.tz} · ${time}`,
-      sub: `${CHENNAI.label} · home base`,
+      sub: "Chennai, India · home base",
       coords,
       ocean: false,
     };
@@ -100,7 +100,7 @@ export function describePin(pin: Pin | null, date: Date): PlaceReadout {
 
   const diff = formatDiff(place.tz, date);
   if (ocean) {
-    return { main: `open ocean · ${offset} · ${time}`, sub: diff, coords, ocean: true };
+    return { main: `Open ocean · ${offset} · ${time}`, sub: diff, coords, ocean: true };
   }
   return { main: `${place.tz} · ${time}`, sub: diff, coords, ocean: false };
 }

@@ -4,12 +4,12 @@
  */
 export function StatNote({ text }: { text: string }) {
   return (
-    <div className="mt-[3px] flex items-center gap-1.5 max-[599px]:mt-[2px] max-[599px]:gap-1">
+    <div className="mt-[5px] flex items-center gap-1 pr-0.5 max-[599px]:gap-0.5">
       <svg
         aria-hidden="true"
         viewBox="0 0 44 26"
         fill="none"
-        className="h-[22px] w-[38px] flex-none overflow-visible text-brand max-[599px]:h-[19px] max-[599px]:w-[32px]"
+        className="h-[20px] w-[34px] flex-none overflow-visible text-brand max-[599px]:h-[17px] max-[599px]:w-[28px]"
       >
         <path
           d="M4 22 C 11 13, 22 7, 38 4.5"
@@ -25,7 +25,7 @@ export function StatNote({ text }: { text: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="-rotate-[2deg] inline-block font-hand text-[21px] leading-none font-semibold tracking-[0.01em] whitespace-nowrap text-brand-ink max-[599px]:text-[19px]">
+      <span className="-rotate-[2deg] inline-block font-hand text-[19px] leading-none font-medium tracking-[0.01em] whitespace-nowrap text-brand-ink max-[599px]:text-[17px]">
         {text}
       </span>
     </div>

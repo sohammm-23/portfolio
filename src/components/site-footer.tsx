@@ -1,14 +1,33 @@
 import { ChennaiTime } from "@/components/chennai-time";
+import { Kbd } from "@/components/ui/kbd";
+
+const KEYS: { key: string; action: string }[] = [
+  { key: "h", action: "home" },
+  { key: "w", action: "work" },
+  { key: "p", action: "projects" },
+  { key: "b", action: "writing" },
+  { key: "c", action: "cv" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto flex w-full max-w-[688px] flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-t border-rule px-[22px] pt-[17px] pb-[25px] font-mono text-[10.5px] leading-normal tracking-[0.01em] text-faint min-[600px]:px-6 min-[600px]:pt-[19px] min-[600px]:pb-[30px] min-[600px]:text-[11px]">
+    <footer className="mx-auto flex w-full max-w-[960px] flex-wrap items-baseline justify-between gap-x-5 gap-y-2 border-t border-rule px-[22px] pt-6 pb-8 text-[12px] leading-relaxed font-normal tracking-[-0.003em] text-faint md:px-8 md:pt-6 md:pb-9">
       <span>© 2026 Soham Rawat</span>
-      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <ChennaiTime className="tabular" />
-        <span aria-hidden="true" className="text-rule-strong">
-          /
+      <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <ChennaiTime />
+        <span aria-hidden="true" className="hidden h-3 w-px bg-rule-strong min-[600px]:inline-block" />
+        <span
+          className="hidden items-center gap-1.5 min-[600px]:inline-flex"
+          title="h: home · w: work · p: projects · b: writing · c: cv"
+        >
+          <span className="mr-0.5">press</span>
+          {KEYS.map(({ key, action }) => (
+            <Kbd key={key} title={`${key}: ${action}`} className="bg-transparent">
+              {key}
+            </Kbd>
+          ))}
         </span>
+        <span aria-hidden="true" className="hidden h-3 w-px bg-rule-strong min-[600px]:inline-block" />
         <a
           href="#home"
           className="whitespace-nowrap text-ink-soft underline decoration-transparent underline-offset-4 transition-colors hover:decoration-rule-strong"

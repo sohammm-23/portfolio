@@ -41,9 +41,9 @@ export function ThemeToggle({ className }: { className?: string }) {
           <Moon className="hidden size-3.5 dark:block" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-32 min-w-0 font-mono">
-        <DropdownMenuLabel className="eyebrow text-[10px] font-medium text-faint">
-          theme
+      <DropdownMenuContent align="end" className="w-32 min-w-0">
+        <DropdownMenuLabel className="text-[11px] font-normal text-faint">
+          Theme
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
@@ -51,7 +51,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             <DropdownMenuRadioItem
               key={option.value}
               value={option.value}
-              className="font-mono text-[11.5px] tracking-[0.02em]"
+              className="text-[13px] font-normal"
             >
               {option.label}
             </DropdownMenuRadioItem>

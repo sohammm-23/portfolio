@@ -17,8 +17,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 84px",
-          background: "linear-gradient(135deg, #09090b 0%, #1c1917 52%, #0a0a0a 100%)",
-          color: "#f4f4f5",
+          background:
+            "radial-gradient(circle at 50% 0%, #3a281d 0%, #1c1410 46%, #0a0908 100%)",
+          color: "#f6f3ef",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,9 +31,9 @@ export default function OpenGraphImage() {
               justifyContent: "center",
               width: 58,
               height: 58,
-              borderRadius: 10,
-              background: "#f4f4f5",
-              color: "#1c1917",
+              borderRadius: 12,
+              background: "#f6f3ef",
+              color: "#1c1410",
               fontSize: 22,
               fontWeight: 700,
               letterSpacing: 0.5,
@@ -45,7 +46,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontSize: 24,
               letterSpacing: 3,
-              color: "#a8a29e",
+              color: "#b5aba1",
               textTransform: "uppercase",
             }}
           >
@@ -71,11 +72,11 @@ export default function OpenGraphImage() {
               alignItems: "center",
               gap: 18,
               fontSize: 32,
-              color: "#d6d3d1",
+              color: "#d9d2c9",
             }}
           >
-            <div style={{ display: "flex", width: 48, height: 2, background: "#a8a29e" }} />
-            <div style={{ display: "flex" }}>software engineer · chennai, india</div>
+            <div style={{ display: "flex", width: 48, height: 3, borderRadius: 2, background: "#fb923c" }} />
+            <div style={{ display: "flex" }}>Software engineer · Chennai, India</div>
           </div>
         </div>
 
@@ -85,15 +86,15 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 25,
-            color: "#a8a29e",
+            color: "#b5aba1",
           }}
         >
-          <div style={{ display: "flex" }}>backends, ai and the products around them</div>
+          <div style={{ display: "flex" }}>Backends, AI and the products around them</div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div
               style={{ display: "flex", width: 11, height: 11, borderRadius: 999, background: "#34d399" }}
             />
-            <div style={{ display: "flex" }}>open to full-time swe roles · 2027</div>
+            <div style={{ display: "flex" }}>Open to full-time SWE roles · 2027</div>
           </div>
         </div>
       </div>

@@ -24,19 +24,30 @@ npx serve out      # preview the exported site (any static file server works)
 
 | Path | What it does |
 | --- | --- |
-| `src/app/page.tsx` | Home: hero, Work, Projects, the globe, Elsewhere |
-| `src/app/writing/page.tsx` | `/writing` (drafts + empty state, ready for real posts) |
+| `src/app/page.tsx` | Home: two-column hero (intro + globe), Work (2 columns), Projects (2 × 2 grid, open on the page), Elsewhere (4 across) |
+| `src/app/writing/page.tsx` | `/writing` (two-column on desktop, drafts + empty state, ready for real posts) |
 | `src/app/layout.tsx` | Fonts (Inter, JetBrains Mono, Caveat), metadata, header/footer shell, theme provider |
 | `src/app/opengraph-image.tsx` | 1200×630 Open Graph image generated with `next/og` at build time → `out/opengraph-image` |
 | `src/app/icon.svg` | "SR" favicon |
-| `src/components/site-header.tsx` | Nav with working keyboard shortcuts (`h` `w` `p` `b` `c`) + active state |
-| `src/components/globe-section.tsx` / `globe-canvas.tsx` | Interactive globe, readout card, WebGL fallback |
+| `src/components/site-header.tsx` | Plain-word nav + theme toggle; `kbd` chips appear on hover/focus; keyboard shortcuts (`h` `w` `p` `b` `c`) work globally, with a "press h w p b c" hint in the footer |
+| `src/components/globe-section.tsx` / `globe-canvas.tsx` | Hero globe panel: globe canvas, live readout strip, WebGL fallback |
 | `src/components/theme-toggle.tsx` | Light / dark / system switch (shadcn DropdownMenu + Button) |
+| `src/components/ui/` | shadcn/ui components used here: Button, DropdownMenu, Kbd |
 | `src/components/stat-note.tsx` | Hand-drawn arrow + note on the MailPilot stat |
 | `src/lib/` | Content (`content.ts`, `portfolio.ts`), posts (`posts.ts`), time-zone helpers (`time.ts`) |
 | `src/data/world.json` | Country outlines (Natural Earth 110m, via world-atlas, rounded to 2 decimals) for the globe |
 | `public/cv.pdf` | CV |
 | `public/_headers` | Cloudflare Pages headers (content type for the extensionless OG image, asset caching) |
+
+## Layout, colour & type
+
+- **Wide, single container:** `max-w-[960px]` with comfortable side padding. Desktop uses the width with columns — hero (intro left, globe right), Work in 2 columns, Projects as a 2 × 2 grid, Elsewhere in 4 columns, `/writing` as intro + post list. Below `lg` (1024px) it steps down (tablet: 2-column Work, single-column projects; mobile ≤640px: everything single column). The `/writing` post list keeps a readable measure.
+- **Open typography:** the Projects entries sit directly on the page background in a 2 × 2 grid (no card borders, fills, shadows or leader lines between name and stat — only the stat, stack tags and the hand-drawn note). Work and Elsewhere are separated by whitespace and dashed hairlines. The few remaining surfaces are functional: the sticky translucent topbar, the globe readout strip, the theme dropdown menu, `kbd` chips and the status pill.
+- **Backgrounds:** painted on a fixed viewport layer (`body::before`) so long pages never band or repeat.
+  - Dark: espresso → near-black diagonal gradient (`#080706 → #241912 → #0c0a09`) with a soft warm amber-brown glow at the top (`rgba(196, 112, 58, 0.22)`), inspired by the colour mood of asrvd.dev (zinc-950 → stone-900 → neutral-950).
+  - Light: warm stone gradient (`#e8e2da → #cfc7bc → #ddd6cc`) with a soft cream glow at the top.
+  - Accent: burnt orange `#c2410c` (light) / amber-orange `#fb923c` (dark); text `#1c1917` / `#f6f3ef`; muted `#5a534b` / `#aaa096`; hairlines `rgba(28,25,23,.15)` / `rgba(240,230,218,.14)`.
+- **Type:** Inter for prose, nav and titles; JetBrains Mono only for stats, dates, stack tags and the globe's time readout; Caveat for the hand-drawn note. Weights are kept light: body regular (400), titles and section labels medium (500), stats semibold (600), hero name semibold (600).
 
 ## Keyboard shortcuts
 
@@ -52,8 +63,8 @@ Shortcuts are ignored while typing in inputs, with modifier keys held, or during
 
 ## Personal touches
 
-- **Live Chennai time** — "it's 7:42 pm in chennai" in the hero and footer, refreshed on each minute boundary (`Asia/Kolkata`).
-- **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin (labelled with the time zone's city, e.g. `BANGKOK`, or `OPEN OCEAN` for `Etc/GMT` zones) and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `back to chennai` resets the pin.
+- **Live Chennai time** — "It's 7:42 pm in Chennai" in the hero and footer, refreshed on each minute boundary (`Asia/Kolkata`).
+- **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin (labelled with the time zone's city, e.g. `BANGKOK`, or `OPEN OCEAN` for `Etc/GMT` zones) and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `Back to Chennai` resets the pin.
 - **Theme switch** — light / dark / system via `next-themes`, defaults to the system preference, persists in `localStorage`, no flash on load (inline script runs before paint).
 - **Hand-drawn note** — an inline SVG arrow plus "all passing ✓" in Caveat under MailPilot's "1,272 tests" stat, in both themes. It sits in normal flow so it never overlaps other text.
 
