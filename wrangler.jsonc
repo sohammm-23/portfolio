@@ -1,0 +1,13 @@
+// Cloudflare Workers config: serve the static export in out/ as-is.
+// The site has no server code, so this is an assets-only Worker.
+// Without this file, `wrangler deploy` auto-detects Next.js and tries to
+// build a server bundle with OpenNext, which fails for `output: "export"`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sohamrawat-portfolio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
