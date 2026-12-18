@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
+import { ChromeOrb } from "@/components/chrome-orb";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
@@ -119,14 +120,9 @@ export function SiteHeader() {
           <a
             href={onHome ? "#home" : "/"}
             aria-label="Soham Rawat, home"
-            className="inline-flex flex-none items-center gap-2.5"
+            className="group inline-flex flex-none items-center gap-2.5"
           >
-            <span
-              aria-hidden="true"
-              className="grid size-[28px] place-items-center rounded-[6px] bg-ink font-mono text-[11px] font-bold leading-none tracking-[0.02em] text-[var(--bg)]"
-            >
-              SR
-            </span>
+            <ChromeOrb className="size-[28px]" />
             <span className="text-[14.5px] font-medium leading-none tracking-[-0.012em] text-ink">
               Soham Rawat
             </span>

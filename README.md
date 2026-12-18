@@ -30,7 +30,8 @@ npx serve out      # preview the exported site (any static file server works)
 | `src/app/layout.tsx` | Fonts (Inter, JetBrains Mono, Caveat), metadata, header/footer shell, theme provider |
 | `src/app/opengraph-image.tsx` | 1200×630 Open Graph image generated with `next/og` at build time → `out/opengraph-image` |
 | `src/app/icon.svg` | "SR" favicon |
-| `src/components/site-header.tsx` | Plain-word nav + theme toggle; `kbd` chips appear on hover/focus; keyboard shortcuts (`h` `w` `p` `b` `c`) work globally, with a "press h w p b c" hint in the footer |
+| `src/components/chrome-orb.tsx` | Site mark beside the name in the header: a 28px animated liquid-chrome orb (pure SVG noise filter, no image), greyscale at rest, brand-tinted on hover/focus, still under `prefers-reduced-motion` |
+| `src/components/site-header.tsx` | Chrome orb + name, plain-word nav + theme toggle; `kbd` chips appear on hover/focus; keyboard shortcuts (`h` `w` `p` `b` `c`) work globally, with a "press h w p b c" hint in the footer |
 | `src/components/globe-section.tsx` / `globe-canvas.tsx` | Hero globe panel: globe canvas, live readout strip, WebGL fallback |
 | `src/components/theme-toggle.tsx` | Light / dark / system switch (shadcn DropdownMenu + Button) |
 | `src/components/ui/` | shadcn/ui components used here: Button, DropdownMenu, Kbd |
