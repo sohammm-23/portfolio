@@ -8,17 +8,6 @@ export type WorkItem = {
   tech?: string;
 };
 
-export type Project = {
-  num: string;
-  title: string;
-  stat: string;
-  description: string;
-  stack: string[];
-  href?: string;
-  /** Handwritten annotation for the stat. */
-  note?: string;
-};
-
 export type ElsewhereLink = {
   label: string;
   address: string;

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clock } from "lucide-react";
 
 import { ChennaiTime } from "@/components/chennai-time";
 import { GlobePanel } from "@/components/globe-section";
 import { StatNote } from "@/components/stat-note";
+import { featuredProjects } from "@/data/projects";
 import { site } from "@/lib/content";
-import { elsewhere, projects, work } from "@/lib/portfolio";
+import { elsewhere, work } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -24,10 +26,12 @@ function SectionHead({
   id,
   title,
   count,
+  titleHref,
 }: {
   id: string;
   title: string;
   count: string;
+  titleHref?: string;
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-3 max-[599px]:pb-2.5">
@@ -35,7 +39,13 @@ function SectionHead({
         id={id}
         className="text-[13.5px] leading-none font-medium tracking-[-0.005em] text-ink"
       >
-        {title}
+        {titleHref ? (
+          <Link href={titleHref} className="transition-colors hover:text-brand">
+            {title}
+          </Link>
+        ) : (
+          title
+        )}
       </h2>
       <span className="text-[12px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-faint">
         {count}
@@ -143,26 +153,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- projects: 2 × 2 grid, open on the page background ---------- */}
+      {/* ---------- projects: the 4 featured entries, 2 × 2 on desktop ---------- */}
       <section
         id="projects"
         aria-labelledby="projects-title"
         className="pb-12 md:pb-16 lg:pb-20"
       >
-        <SectionHead id="projects-title" title="Projects" count="4 projects" />
+        <SectionHead
+          id="projects-title"
+          title="Projects"
+          count="4 projects"
+          titleHref="/projects"
+        />
         <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-12 md:mt-6 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-14">
-          {projects.map((project) => (
-            <article key={project.title} className="flex h-full flex-col">
+          {featuredProjects.map((project, index) => (
+            <article key={project.name} className="flex h-full flex-col">
               <div className="flex flex-wrap items-start">
                 <div className="inline-flex min-w-0 items-baseline gap-2.5 max-[599px]:gap-2">
                   <span
                     aria-hidden="true"
                     className="tabular flex-none font-mono text-[11px] leading-none font-normal tracking-[0.02em] text-faint"
                   >
-                    {project.num}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-[18px] leading-[1.15] font-medium tracking-[-0.018em] whitespace-nowrap text-ink max-[599px]:text-[17px] max-[599px]:tracking-[-0.015em]">
-                    {project.title}
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink transition-colors hover:text-brand"
+                    >
+                      {project.name}
+                      <span className="sr-only"> on GitHub (opens in new tab)</span>
+                    </a>
                   </h3>
                 </div>
                 <div className="ml-auto flex flex-none flex-col items-end">
@@ -188,26 +211,39 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                {project.href && (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative inline-flex flex-none items-center gap-1.5 text-[12.5px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-ink transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2 hover:text-brand"
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative inline-flex flex-none items-center gap-1.5 text-[12.5px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-ink transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2 hover:text-brand"
+                >
+                  View repo
+                  <span
+                    aria-hidden="true"
+                    className="inline-block text-[1.05em] leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   >
-                    View repo
-                    <span
-                      aria-hidden="true"
-                      className="inline-block text-[1.05em] leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
-                      ↗
-                    </span>
-                    <span className="sr-only"> (opens in new tab)</span>
-                  </a>
-                )}
+                    ↗
+                  </span>
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-6 flex justify-end lg:mt-7">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1.5 text-[12.5px] leading-none font-normal tracking-[-0.003em] text-ink transition-colors hover:text-brand"
+          >
+            all projects
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
         </div>
       </section>
 
