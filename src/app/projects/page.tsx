@@ -138,7 +138,7 @@ export default function ProjectsPage() {
             All projects
           </h2>
           <span className="text-[12px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-faint">
-            {all.length} projects
+            {all.length} {all.length === 1 ? "project" : "projects"}
           </span>
         </div>
 

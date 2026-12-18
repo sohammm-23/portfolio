@@ -89,7 +89,7 @@ export default function WritingPage() {
   const count =
     publishedPosts.length === 0
       ? `${draftPosts.length} ${draftPosts.length === 1 ? "draft" : "drafts"}`
-      : `${publishedPosts.length} published · ${draftPosts.length} drafts`;
+      : `${publishedPosts.length} published · ${draftPosts.length} ${draftPosts.length === 1 ? "draft" : "drafts"}`;
 
   return (
     <div className="grid gap-y-10 pt-8 pb-16 md:pt-11 md:pb-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] lg:gap-x-16 lg:pt-14 lg:pb-24">

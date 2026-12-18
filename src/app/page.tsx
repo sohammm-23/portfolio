@@ -5,7 +5,7 @@ import { Clock } from "lucide-react";
 import { ChennaiTime } from "@/components/chennai-time";
 import { GlobePanel } from "@/components/globe-section";
 import { StatNote } from "@/components/stat-note";
-import { featuredProjects } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 import { site } from "@/lib/content";
 import { elsewhere, work } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     description: site.description,
   },
 };
+
+function countLabel(count: number, singular: string, plural = `${singular}s`) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
 
 function SectionHead({
   id,
@@ -115,7 +119,7 @@ export default function Home() {
         aria-labelledby="work-title"
         className="pb-12 md:pb-16 lg:pb-20"
       >
-        <SectionHead id="work-title" title="Work" count="2 roles" />
+        <SectionHead id="work-title" title="Work" count={countLabel(work.length, "role")} />
         <div className="md:grid md:grid-cols-2 md:gap-x-10">
           {work.map((job) => (
             <article
@@ -162,7 +166,7 @@ export default function Home() {
         <SectionHead
           id="projects-title"
           title="Projects"
-          count="4 projects"
+          count={countLabel(projects.length, "project")}
           titleHref="/projects"
         />
         <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-12 md:mt-6 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-14">
@@ -253,7 +257,7 @@ export default function Home() {
         aria-labelledby="elsewhere-title"
         className="pb-10 md:pb-14 lg:pb-16"
       >
-        <SectionHead id="elsewhere-title" title="Elsewhere" count="4 links" />
+        <SectionHead id="elsewhere-title" title="Elsewhere" count={countLabel(elsewhere.length, "link")} />
         <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
           {elsewhere.map((link) => (
             <a
