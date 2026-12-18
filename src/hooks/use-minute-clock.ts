@@ -1,34 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
-/** Current time, re-rendered on every minute boundary (and when the tab wakes up). */
-export function useMinuteClock(): Date {
-  const [now, setNow] = useState(() => new Date());
+/** Ticks on every minute boundary and whenever the tab becomes visible again. */
+function subscribe(onChange: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout>;
 
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
+  const schedule = () => {
+    const current = new Date();
+    const ms = (60 - current.getSeconds()) * 1000 - current.getMilliseconds() + 25;
+    timer = setTimeout(() => {
+      onChange();
+      schedule();
+    }, ms);
+  };
+  schedule();
 
-    const schedule = () => {
-      const current = new Date();
-      const ms = (60 - current.getSeconds()) * 1000 - current.getMilliseconds() + 25;
-      timer = setTimeout(() => {
-        setNow(new Date());
-        schedule();
-      }, ms);
-    };
-    schedule();
+  const onVisible = () => {
+    if (document.visibilityState === "visible") onChange();
+  };
+  document.addEventListener("visibilitychange", onVisible);
 
-    const onVisible = () => {
-      if (document.visibilityState === "visible") setNow(new Date());
-    };
-    document.addEventListener("visibilitychange", onVisible);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
+}
 
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, []);
+/** Start of the current minute, so the snapshot stays stable within a minute. */
+const getSnapshot = () => Math.floor(Date.now() / 60_000) * 60_000;
 
-  return now;
+/** No clock at build time: the static HTML must not bake in a time. */
+const getServerSnapshot = () => null;
+
+/**
+ * Current time, re-rendered on every minute boundary (and when the tab wakes up).
+ *
+ * Returns `null` during prerendering and hydration, then the real time right
+ * after. That keeps the prerendered HTML identical to the first client render,
+ * so React never sees a hydration mismatch.
+ */
+export function useMinuteClock(): Date | null {
+  const minute = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useMemo(() => (minute === null ? null : new Date(minute)), [minute]);
 }

@@ -158,9 +158,7 @@ export function GlobePanel() {
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
           <p className="flex min-w-0 items-center gap-2 font-mono text-[12.5px] leading-snug font-medium tracking-[-0.01em] text-ink">
             <span aria-hidden="true" className="size-[7px] flex-none rounded-full bg-brand" />
-            <span className="tabular" suppressHydrationWarning>
-              {readout.main}
-            </span>
+            <span className="tabular">{readout.main}</span>
           </p>
           {pin && (
             <Button
@@ -175,7 +173,6 @@ export function GlobePanel() {
           )}
         </div>
         <div
-          suppressHydrationWarning
           className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[12.5px] leading-relaxed font-normal tracking-[-0.003em] text-faint max-[599px]:text-[12px]"
         >
           <span>{readout.sub}</span>

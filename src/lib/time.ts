@@ -81,12 +81,17 @@ export function zoneLabel(tz: string): string {
   return parts[parts.length - 1].replace(/_/g, " ").toLowerCase();
 }
 
-/** Everything the globe readout needs for the current pin (null = Chennai). */
-export function describePin(pin: Pin | null, date: Date): PlaceReadout {
+/** Shown in place of a clock time until the page is running in the browser. */
+export const TIME_PLACEHOLDER = "--:-- --";
+
+/**
+ * Everything the globe readout needs for the current pin (null = Chennai).
+ * `date` is null before the clock starts (prerender / hydration).
+ */
+export function describePin(pin: Pin | null, date: Date | null): PlaceReadout {
   const place = pin ?? { lat: CHENNAI.lat, lng: CHENNAI.lng, tz: CHENNAI.tz };
   const ocean = /^Etc\//.test(place.tz);
-  const time = formatZoneTime(date, place.tz);
-  const offset = formatOffset(zoneOffsetMinutes(date, place.tz));
+  const time = date ? formatZoneTime(date, place.tz) : TIME_PLACEHOLDER;
   const coords = formatCoords(place.lat, place.lng);
 
   if (!pin) {
@@ -98,7 +103,11 @@ export function describePin(pin: Pin | null, date: Date): PlaceReadout {
     };
   }
 
-  const diff = formatDiff(place.tz, date);
+  // Pins are only dropped by clicking the globe, which runs after the clock has
+  // started, so `date` is set here in practice; fall back to now just in case.
+  const at = date ?? new Date();
+  const offset = formatOffset(zoneOffsetMinutes(at, place.tz));
+  const diff = formatDiff(place.tz, at);
   if (ocean) {
     return { main: `Open ocean · ${offset} · ${time}`, sub: diff, coords, ocean: true };
   }
