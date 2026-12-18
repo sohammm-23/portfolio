@@ -8,7 +8,7 @@ import lookupTz from "tz-lookup";
 
 import world from "@/data/world.json";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { CHENNAI, type Pin } from "@/lib/time";
+import { CHENNAI, zoneLabel, type Pin } from "@/lib/time";
 
 export type GlobeApi = { home: () => void };
 
@@ -26,12 +26,13 @@ type Palette = {
 /** Colours mirror the site tokens in globals.css. */
 const PALETTES: Record<ThemeName, Palette> = {
   light: {
-    ocean: "#c7c1b7",
-    land: "#847c71",
-    landBorder: "rgba(28,25,23,0.24)",
+    // Warm "paper map": deeper stone ocean, pale cream land on top.
+    ocean: "#a79e91",
+    land: "#efeae1",
+    landBorder: "rgba(28,25,23,0.2)",
     atmosphere: "#c2410c",
     atmosphereAltitude: 0.09,
-    specular: "#f0ebe3",
+    specular: "#cfc8bc",
   },
   dark: {
     ocean: "#1c1a18",
@@ -83,6 +84,8 @@ export default function GlobeCanvas({
     Math.abs(pin.lat - CHENNAI.lat) < NEAR_CHENNAI &&
     Math.abs(pin.lng - CHENNAI.lng) < NEAR_CHENNAI;
   const showYouPin = !!pin && !nearChennai;
+  // Label the dropped pin with its timezone's city (or "open ocean").
+  const youLabel = pin ? zoneLabel(pin.tz) : "";
 
   const onPickRef = useRef(onPick);
   useEffect(() => {
@@ -251,7 +254,7 @@ export default function GlobeCanvas({
           <span className="globe-pin__dot" />
         </div>
         <div ref={youPinRef} className="globe-pin">
-          <span className="globe-pin__label">you</span>
+          <span className="globe-pin__label">{youLabel}</span>
           <span className="globe-pin__ring" />
           <span className="globe-pin__dot" />
         </div>

@@ -53,7 +53,7 @@ Shortcuts are ignored while typing in inputs, with modifier keys held, or during
 ## Personal touches
 
 - **Live Chennai time** — "it's 7:42 pm in chennai" in the hero and footer, refreshed on each minute boundary (`Asia/Kolkata`).
-- **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `back to chennai` resets the pin.
+- **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin (labelled with the time zone's city, e.g. `BANGKOK`, or `OPEN OCEAN` for `Etc/GMT` zones) and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `back to chennai` resets the pin.
 - **Theme switch** — light / dark / system via `next-themes`, defaults to the system preference, persists in `localStorage`, no flash on load (inline script runs before paint).
 - **Hand-drawn note** — an inline SVG arrow plus "all passing ✓" in Caveat under MailPilot's "1,272 tests" stat, in both themes. It sits in normal flow so it never overlaps other text.
 

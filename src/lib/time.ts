@@ -70,6 +70,17 @@ export function formatCoords(lat: number, lng: number): string {
   return `${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lng).toFixed(1)}° ${ew}`;
 }
 
+/**
+ * Short label for a dropped pin, derived from its IANA zone:
+ * "Asia/Bangkok" → "bangkok", "America/Los_Angeles" → "los angeles",
+ * ocean zones (Etc/GMT±N) → "open ocean".
+ */
+export function zoneLabel(tz: string): string {
+  if (/^Etc\//.test(tz)) return "open ocean";
+  const parts = tz.split("/");
+  return parts[parts.length - 1].replace(/_/g, " ").toLowerCase();
+}
+
 /** Everything the globe readout needs for the current pin (null = Chennai). */
 export function describePin(pin: Pin | null, date: Date): PlaceReadout {
   const place = pin ?? { lat: CHENNAI.lat, lng: CHENNAI.lng, tz: CHENNAI.tz };
