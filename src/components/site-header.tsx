@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 type NavItem = {
   key: string;
   label: string;
-  section?: "home" | "work" | "projects";
+  /** In-page anchor used on the home page ("home" / "work"). */
+  section?: "home" | "work";
+  /** Route opened by clicking the item (Next <Link>). */
   route?: string;
   newTab?: boolean;
 };
@@ -19,12 +21,12 @@ type NavItem = {
 const NAV: NavItem[] = [
   { key: "h", label: "home", section: "home" },
   { key: "w", label: "work", section: "work" },
-  { key: "p", label: "projects", section: "projects" },
+  { key: "p", label: "projects", route: "/projects/" },
   { key: "b", label: "writing", route: "/writing/" },
   { key: "c", label: "cv", route: "/cv.pdf", newTab: true },
 ];
 
-function scrollToSection(section: "home" | "work" | "projects") {
+function scrollToSection(section: "home" | "work") {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
 
@@ -45,6 +47,7 @@ export function SiteHeader() {
   const router = useRouter();
   const onHome = pathname === "/";
   const onWriting = pathname.startsWith("/writing");
+  const onProjects = pathname.startsWith("/projects");
 
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
@@ -73,24 +76,29 @@ export function SiteHeader() {
         }
       }
 
-      const item = NAV.find((n) => n.key === event.key.toLowerCase());
-      if (!item) return;
+      const key = event.key.toLowerCase();
+      if (!NAV.some((n) => n.key === key)) return;
       event.preventDefault();
 
-      if (item.section) {
-        if (onHome) scrollToSection(item.section);
-        else router.push(`/#${item.section}`);
-        return;
-      }
-
-      if (item.route === "/writing/") {
-        if (onWriting) scrollToSection("home");
-        else router.push("/writing/");
-        return;
-      }
-
-      if (item.route && item.newTab) {
-        window.open(item.route, "_blank", "noopener,noreferrer");
+      switch (key) {
+        case "h":
+          if (onHome) scrollToSection("home");
+          else router.push("/");
+          break;
+        case "w":
+          if (onHome) scrollToSection("work");
+          else router.push("/#work");
+          break;
+        case "p":
+          router.push("/projects/");
+          break;
+        case "b":
+          if (onWriting) scrollToSection("home");
+          else router.push("/writing/");
+          break;
+        case "c":
+          window.open("/cv.pdf", "_blank", "noopener,noreferrer");
+          break;
       }
     },
     [onHome, onWriting, router],
@@ -133,9 +141,11 @@ export function SiteHeader() {
           >
             {NAV.map((item) => {
               const active =
-                item.route === "/writing/"
-                  ? onWriting
-                  : Boolean(item.section) && onHome && item.key === "h";
+                item.route === "/projects/"
+                  ? onProjects
+                  : item.route === "/writing/"
+                    ? onWriting
+                    : item.section === "home" && onHome;
               const href = item.section
                 ? onHome
                   ? `#${item.section}`
@@ -160,7 +170,7 @@ export function SiteHeader() {
                 </>
               );
 
-              if (item.route === "/writing/") {
+              if (item.route && !item.newTab) {
                 return (
                   <Link
                     key={item.key}
