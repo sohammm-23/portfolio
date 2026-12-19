@@ -4,9 +4,7 @@ import { Clock } from "lucide-react";
 
 import { ChennaiTime } from "@/components/chennai-time";
 import { GlobePanel } from "@/components/globe-section";
-import { StatNote } from "@/components/stat-note";
 import { WorkTimeline } from "@/components/work-timeline";
-import { featuredProjects, projects } from "@/data/projects";
 import { site } from "@/lib/content";
 import { elsewhere, work } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
@@ -122,100 +120,6 @@ export default function Home() {
       >
         <SectionHead id="work-title" title="Work" count={countLabel(work.length, "role")} />
         <WorkTimeline items={work} />
-      </section>
-
-      {/* ---------- projects: the 4 featured entries, 2 × 2 on desktop ---------- */}
-      <section
-        id="projects"
-        aria-labelledby="projects-title"
-        className="pb-12 md:pb-16 lg:pb-20"
-      >
-        <SectionHead
-          id="projects-title"
-          title="Projects"
-          count={countLabel(projects.length, "project")}
-          titleHref="/projects"
-        />
-        <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-12 md:mt-6 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-14">
-          {featuredProjects.map((project, index) => (
-            <article key={project.name} className="flex h-full flex-col">
-              <div className="flex flex-wrap items-start">
-                <div className="inline-flex min-w-0 items-baseline gap-2.5 max-[599px]:gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="tabular flex-none font-mono text-[11px] leading-none font-normal tracking-[0.02em] text-faint"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-[18px] leading-[1.15] font-medium tracking-[-0.018em] whitespace-nowrap text-ink max-[599px]:text-[17px] max-[599px]:tracking-[-0.015em]">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink transition-colors hover:text-brand"
-                    >
-                      {project.name}
-                      <span className="sr-only"> on GitHub (opens in new tab)</span>
-                    </a>
-                  </h3>
-                </div>
-                <div className="ml-auto flex flex-none flex-col items-end">
-                  <p className="tabular font-mono text-[18px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-brand max-[599px]:text-[17px] max-[599px]:tracking-[-0.03em]">
-                    {project.stat}
-                  </p>
-                  {project.note && <StatNote text={project.note} />}
-                </div>
-              </div>
-
-              <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.62] font-normal tracking-[-0.002em] text-pretty text-ink-soft max-[599px]:mt-2.5 max-[599px]:text-[14.5px] max-[599px]:leading-[1.6]">
-                {project.description}
-              </p>
-
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 pt-5 max-[599px]:pt-4">
-                <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
-                  {project.stack.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-md border border-rule bg-surface px-2 py-[3px] font-mono text-[11px] leading-[1.35] font-normal tracking-[0.005em] text-faint"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex flex-none items-center gap-1.5 text-[12.5px] leading-none font-normal tracking-[-0.003em] whitespace-nowrap text-ink transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2 hover:text-brand"
-                >
-                  View repo
-                  <span
-                    aria-hidden="true"
-                    className="inline-block text-[1.05em] leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  >
-                    ↗
-                  </span>
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-6 flex justify-end lg:mt-7">
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-1.5 text-[12.5px] leading-none font-normal tracking-[-0.003em] text-ink transition-colors hover:text-brand"
-          >
-            all projects
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </Link>
-        </div>
       </section>
 
       {/* ---------- elsewhere: four across on desktop ---------- */}

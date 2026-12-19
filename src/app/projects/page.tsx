@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { StatNote } from "@/components/stat-note";
 import { featuredProjects, moreProjects, type Project } from "@/data/projects";
 
 const description =
@@ -58,8 +59,11 @@ function ProjectRow({ project }: { project: Project }) {
           {project.year}
         </span>
         {project.stat && (
-          <span className="tabular ml-auto font-mono text-[17px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-brand max-[599px]:text-[16px]">
-            {project.stat}
+          <span className="ml-auto flex flex-col items-end">
+            <span className="tabular font-mono text-[17px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-brand max-[599px]:text-[16px]">
+              {project.stat}
+            </span>
+            {project.note && <StatNote text={project.note} />}
           </span>
         )}
       </div>

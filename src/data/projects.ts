@@ -1,8 +1,8 @@
 /**
  * Every project shown on the site.
  *
- * `featured: true` entries appear on the home page (in array order, as 01–04)
- * and lead the /projects list; the rest follow, most recent first.
+ * Projects are shown on /projects only. `featured: true` entries lead the list
+ * (in array order, with stats); the rest follow, most recent first.
  *
  * Every fact here comes from the repo itself (README, description or code):
  * - `stat` is a concrete number the README/code states.
@@ -31,7 +31,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  // ---------- featured (home page, in this order) ----------
+  // ---------- featured (top of /projects, in this order) ----------
   {
     name: "MailPilot",
     description:

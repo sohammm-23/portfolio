@@ -24,8 +24,8 @@ npx serve out      # preview the exported site (any static file server works)
 
 | Path | What it does |
 | --- | --- |
-| `src/app/page.tsx` | Home: two-column hero (intro + globe), Work (animated timeline), Projects (the 4 featured, 2 × 2 grid, open on the page), Elsewhere (4 across) |
-| `src/app/projects/page.tsx` | `/projects`: all projects as an open list — featured first (with stats), then the rest (title, year, one-liner, stack, code / live links) |
+| `src/app/page.tsx` | Home: two-column hero (intro + globe), Work (animated timeline), Elsewhere (4 across). Projects live on `/projects` only |
+| `src/app/projects/page.tsx` | `/projects`: the only place projects are shown — an open list, featured first (with stats and the hand-drawn note), then the rest (title, year, one-liner, stack, code / live links) |
 | `src/app/writing/page.tsx` | `/writing` (two-column on desktop, drafts + empty state, ready for real posts) |
 | `src/app/layout.tsx` | Fonts (Inter, JetBrains Mono, Caveat), metadata, header/footer shell, theme provider |
 | `src/app/opengraph-image.tsx` | 1200×630 Open Graph image generated with `next/og` at build time → `out/opengraph-image` |
@@ -38,7 +38,7 @@ npx serve out      # preview the exported site (any static file server works)
 | `src/components/theme-toggle.tsx` | Light / dark / system switch (shadcn DropdownMenu + Button) |
 | `src/components/ui/` | shadcn/ui components used here: Button, DropdownMenu, Kbd |
 | `src/components/stat-note.tsx` | Hand-drawn arrow + note on the MailPilot stat |
-| `src/data/projects.ts` | Every project (typed `Project[]` with a `featured` flag); featured ones lead the home page and `/projects` |
+| `src/data/projects.ts` | Every project (typed `Project[]` with a `featured` flag); featured ones lead `/projects` |
 | `src/lib/` | Site copy (`content.ts`), work + elsewhere (`portfolio.ts`), posts (`posts.ts`), time-zone helpers (`time.ts`) |
 | `src/data/world.json` | Country outlines (Natural Earth 110m, via world-atlas, rounded to 2 decimals) for the globe |
 | `public/cv.pdf` | CV |
@@ -46,8 +46,8 @@ npx serve out      # preview the exported site (any static file server works)
 
 ## Layout, colour & type
 
-- **Wide, single container:** `max-w-[960px]` with comfortable side padding. Desktop uses the width with columns — hero (intro left, globe right), Work in 2 columns, the four featured Projects as a 2 × 2 grid, Elsewhere in 4 columns, `/projects` and `/writing` as intro + list. Below `lg` (1024px) it steps down (tablet: 2-column Work, single-column projects; mobile ≤640px: everything single column). The `/writing` post list keeps a readable measure.
-- **Open typography:** the Projects entries sit directly on the page background in a 2 × 2 grid (no card borders, fills, shadows or leader lines between name and stat — only the stat, stack tags and the hand-drawn note). Work and Elsewhere are separated by whitespace and dashed hairlines. The few remaining surfaces are functional: the sticky translucent topbar, the globe readout strip, the theme dropdown menu, `kbd` chips and the status pill.
+- **Wide, single container:** `max-w-[960px]` with comfortable side padding. Desktop uses the width with columns — hero (intro left, globe right), Work as a timeline (illustrations beside each role), Elsewhere in 4 columns, `/projects` and `/writing` as intro + list. Below `lg` (1024px) it steps down (tablet: Work illustrations drop below their role; mobile ≤640px: everything single column). The `/writing` post list keeps a readable measure.
+- **Open typography:** the `/projects` entries sit directly on the page background (no card borders, fills, shadows or leader lines between name and stat — only the stat, stack tags and the hand-drawn note). Work and Elsewhere are separated by whitespace and dashed hairlines. The few remaining surfaces are functional: the sticky translucent topbar, the globe readout strip, the theme dropdown menu, `kbd` chips and the status pill.
 - **Backgrounds:** painted on a fixed viewport layer (`body::before`) so long pages never band or repeat.
   - Dark: espresso → near-black diagonal gradient (`#080706 → #241912 → #0c0a09`) with a soft warm amber-brown glow at the top (`rgba(196, 112, 58, 0.22)`), inspired by the colour mood of asrvd.dev (zinc-950 → stone-900 → neutral-950).
   - Light: warm stone gradient (`#e8e2da → #cfc7bc → #ddd6cc`) with a soft cream glow at the top.
@@ -71,7 +71,7 @@ Shortcuts are ignored while typing in inputs, with modifier keys held, or during
 - **Live Chennai time** — "It's 7:42 pm in Chennai" in the hero and footer, refreshed on each minute boundary (`Asia/Kolkata`).
 - **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin (labelled with the time zone's city, e.g. `BANGKOK`, or `OPEN OCEAN` for `Etc/GMT` zones) and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `Back to Chennai` resets the pin.
 - **Theme switch** — light / dark / system via `next-themes`, defaults to the system preference, persists in `localStorage`, no flash on load (inline script runs before paint).
-- **Hand-drawn note** — an inline SVG arrow plus "all passing ✓" in Caveat under MailPilot's "1,272 tests" stat, in both themes. It sits in normal flow so it never overlaps other text.
+- **Hand-drawn note** — an inline SVG arrow plus "all passing ✓" in Caveat under MailPilot's "1,272 tests" stat on `/projects`, in both themes. It sits in normal flow so it never overlaps other text.
 
 ## Editing work experience
 
@@ -90,12 +90,12 @@ Everything shown under Projects lives in `src/data/projects.ts`. Each entry is a
 | `name`, `description`, `stack` | Display name, one-line description, lowercase stack tags |
 | `repoUrl` | Public GitHub repo — the project name, "View repo ↗" and "code ↗" link here (new tab) |
 | `live` | Optional `{ url, label }` for a public live/demo/report link |
-| `stat` | Optional concrete number taken from the repo's README or code (shown on the home page and `/projects`) |
-| `note` | Optional handwritten annotation under the stat (home page) |
+| `stat` | Optional concrete number taken from the repo's README or code (shown on `/projects`) |
+| `note` | Optional handwritten annotation under the stat (`/projects`) |
 | `year` | Repo year |
-| `featured` | `true` → shown on the home page (array order = 01–04) and first on `/projects` |
+| `featured` | `true` → shown first on `/projects`, in array order |
 
-Only add facts that are in the repo itself, and keep private repos out (visitors would get a 404). The four featured entries drive the home page; `moreProjects` (everything with `featured: false`) follows them on `/projects`, in array order.
+Only add facts that are in the repo itself, and keep private repos out (visitors would get a 404). Featured entries lead `/projects`; `moreProjects` (everything with `featured: false`) follows them on `/projects`, in array order.
 
 ## Adding a writing post
 
