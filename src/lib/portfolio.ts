@@ -7,8 +7,9 @@ export const work: WorkItem[] = [
     role: "Research Intern",
     dates: "May–Jul 2026",
     dateTime: "2026-05",
-    description: "Real-time bus ETA & tracking system:",
-    tech: "Go (Gin), PostgreSQL, Redis, WebSockets, Docker.",
+    description: "Real-time bus ETA and tracking system.",
+    stack: ["go · gin", "postgresql", "redis", "websockets", "docker"],
+    visual: "bus-tracker",
   },
   {
     org: "Indian Oil Corporation (IOCL)",
@@ -16,6 +17,8 @@ export const work: WorkItem[] = [
     dates: "May–Jun 2025",
     dateTime: "2025-05",
     description: "PyTorch CNN for industrial equipment image classification.",
+    stack: ["pytorch", "cnn"],
+    visual: "classifier",
   },
 ];
 

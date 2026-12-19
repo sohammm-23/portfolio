@@ -1,11 +1,21 @@
+export type WorkStat = {
+  /** Display value, e.g. "120+", "< 2 s", "94%". The number part counts up on reveal. */
+  value: string;
+  label: string;
+};
+
 export type WorkItem = {
   org: string;
   role: string;
   dates: string;
   dateTime: string;
   description: string;
-  /** Optional trailing tech list rendered in mono. */
-  tech?: string;
+  /** Lowercase stack tags, rendered as mono chips. */
+  stack?: string[];
+  /** Optional headline numbers. Only add real figures. */
+  stats?: WorkStat[];
+  /** Small animated illustration of what was built, shown beside the role. */
+  visual?: "bus-tracker" | "classifier";
 };
 
 export type ElsewhereLink = {

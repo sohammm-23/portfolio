@@ -24,12 +24,14 @@ npx serve out      # preview the exported site (any static file server works)
 
 | Path | What it does |
 | --- | --- |
-| `src/app/page.tsx` | Home: two-column hero (intro + globe), Work (2 columns), Projects (the 4 featured, 2 × 2 grid, open on the page), Elsewhere (4 across) |
+| `src/app/page.tsx` | Home: two-column hero (intro + globe), Work (animated timeline), Projects (the 4 featured, 2 × 2 grid, open on the page), Elsewhere (4 across) |
 | `src/app/projects/page.tsx` | `/projects`: all projects as an open list — featured first (with stats), then the rest (title, year, one-liner, stack, code / live links) |
 | `src/app/writing/page.tsx` | `/writing` (two-column on desktop, drafts + empty state, ready for real posts) |
 | `src/app/layout.tsx` | Fonts (Inter, JetBrains Mono, Caveat), metadata, header/footer shell, theme provider |
 | `src/app/opengraph-image.tsx` | 1200×630 Open Graph image generated with `next/og` at build time → `out/opengraph-image` |
 | `src/app/icon.svg` | "SR" favicon |
+| `src/components/work-timeline.tsx` | Work as a vertical timeline: amber line fills as you scroll, each role lights up as it reaches mid-screen, optional stats count up. Prerendered fully lit (works without JS); still under `prefers-reduced-motion` |
+| `src/components/work-visuals.tsx` | Per-role animated illustrations (bus route with live ETA for Consilio, image classifier for IOCL); decorative, animate only while on screen |
 | `src/components/chrome-orb.tsx` | Site mark beside the name in the header: a 28px animated liquid-chrome orb (pure SVG noise filter, no image), greyscale at rest, brand-tinted on hover/focus, still under `prefers-reduced-motion` |
 | `src/components/site-header.tsx` | Chrome orb + name, plain-word nav + theme toggle; `kbd` chips appear on hover/focus; keyboard shortcuts (`h` `w` `p` `b` `c`) work globally, with a "press h w p b c" hint in the footer |
 | `src/components/globe-section.tsx` / `globe-canvas.tsx` | Hero globe panel: globe canvas, live readout strip, WebGL fallback |
@@ -70,6 +72,14 @@ Shortcuts are ignored while typing in inputs, with modifier keys held, or during
 - **Interactive 3D globe** — `react-globe.gl` + `tz-lookup`, lazy-loaded after hydration. A pin sits on Chennai by default; click or tap anywhere to drop a pin (labelled with the time zone's city, e.g. `BANGKOK`, or `OPEN OCEAN` for `Etc/GMT` zones) and see that place's local time, IANA time zone and difference from Chennai (open-ocean clicks show `UTC±N`). Drag to spin; it auto-rotates slowly after a couple of idle seconds (off under `prefers-reduced-motion`). Colours follow the light/dark theme. If WebGL is unavailable the globe is replaced by a note and Chennai's time still shows. `Back to Chennai` resets the pin.
 - **Theme switch** — light / dark / system via `next-themes`, defaults to the system preference, persists in `localStorage`, no flash on load (inline script runs before paint).
 - **Hand-drawn note** — an inline SVG arrow plus "all passing ✓" in Caveat under MailPilot's "1,272 tests" stat, in both themes. It sits in normal flow so it never overlaps other text.
+
+## Editing work experience
+
+Roles live in `src/lib/portfolio.ts` (`work`). Each `WorkItem` has `org`, `role`, `dates`, `dateTime`, `description`, plus optional:
+
+- `stack`: lowercase tags shown as chips
+- `stats`: `[{ value: "120+", label: "buses tracked" }]`; the number part counts up when the role lights up. Only add real figures.
+- `visual`: `"bus-tracker"` or `"classifier"` to show that role's animated illustration (add new ones in `work-visuals.tsx`)
 
 ## Adding or editing a project
 

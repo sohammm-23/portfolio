@@ -5,6 +5,7 @@ import { Clock } from "lucide-react";
 import { ChennaiTime } from "@/components/chennai-time";
 import { GlobePanel } from "@/components/globe-section";
 import { StatNote } from "@/components/stat-note";
+import { WorkTimeline } from "@/components/work-timeline";
 import { featuredProjects, projects } from "@/data/projects";
 import { site } from "@/lib/content";
 import { elsewhere, work } from "@/lib/portfolio";
@@ -120,41 +121,7 @@ export default function Home() {
         className="pb-12 md:pb-16 lg:pb-20"
       >
         <SectionHead id="work-title" title="Work" count={countLabel(work.length, "role")} />
-        <div className="md:grid md:grid-cols-2 md:gap-x-10">
-          {work.map((job) => (
-            <article
-              key={job.org}
-              className="pt-5 [&+&]:border-t [&+&]:border-dashed [&+&]:border-rule max-[767px]:pt-5 max-[767px]:pb-5 max-[767px]:last:pb-0 md:[&+&]:border-t-0 md:[&+&]:border-l md:[&+&]:border-dashed md:[&+&]:border-rule md:[&+&]:pl-10"
-            >
-              <h3 className="text-[18px] leading-[1.3] font-medium tracking-[-0.015em] text-ink max-[599px]:text-[17px]">
-                {job.org}
-              </h3>
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-none font-normal text-ink-soft max-[599px]:text-[12.5px]">
-                <span>{job.role}</span>
-                <span aria-hidden="true" className="text-faint">
-                  ·
-                </span>
-                <time
-                  className="font-mono text-[11px] tracking-[0.04em] text-faint uppercase"
-                  dateTime={job.dateTime}
-                >
-                  {job.dates}
-                </time>
-              </p>
-              <p className="mt-2.5 max-w-[48ch] text-[15px] leading-[1.62] font-normal text-pretty text-ink-soft max-[599px]:mt-2 max-[599px]:text-[14.5px] max-[599px]:leading-[1.6]">
-                {job.description}
-                {job.tech && (
-                  <>
-                    {" "}
-                    <span className="font-mono text-[0.86em] tracking-[-0.005em] text-ink-soft">
-                      {job.tech}
-                    </span>
-                  </>
-                )}
-              </p>
-            </article>
-          ))}
-        </div>
+        <WorkTimeline items={work} />
       </section>
 
       {/* ---------- projects: the 4 featured entries, 2 × 2 on desktop ---------- */}
